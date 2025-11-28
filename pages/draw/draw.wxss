@@ -1,0 +1,83 @@
+/**pages/draw/draw.wxss**/
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+}
+
+.canvas-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20rpx;
+}
+
+.draw-canvas {
+  flex: 1;
+  width: 100%;
+  background: #E8F4F8;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.toolbar {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20rpx;
+  padding: 30rpx;
+}
+
+.color-picker {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 30rpx;
+}
+
+.color-item {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  border: 4rpx solid transparent;
+  transition: all 0.3s;
+}
+
+.color-item.active {
+  border-color: #333;
+  transform: scale(1.2);
+}
+
+.brush-size {
+  margin-bottom: 30rpx;
+}
+
+.brush-size text {
+  display: block;
+  margin-bottom: 10rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  border: none;
+}
+
+.btn.clear {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.btn.save {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+

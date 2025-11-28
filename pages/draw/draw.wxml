@@ -1,0 +1,41 @@
+<!--pages/draw/draw.wxml-->
+<view class="container">
+  <view class="canvas-container">
+    <canvas 
+      canvas-id="drawCanvas" 
+      class="draw-canvas"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+      disable-scroll="true"
+    ></canvas>
+    <view class="toolbar">
+      <view class="color-picker">
+        <view 
+          class="color-item {{currentColor === color ? 'active' : ''}}"
+          wx:for="{{colors}}"
+          wx:key="index"
+          style="background-color: {{color}}"
+          bindtap="selectColor"
+          data-color="{{color}}"
+        ></view>
+      </view>
+      <view class="brush-size">
+        <text>画笔大小: {{brushSize}}</text>
+        <slider 
+          min="2" 
+          max="20" 
+          value="{{brushSize}}" 
+          bindchange="onBrushSizeChange"
+          activeColor="#fff"
+          backgroundColor="rgba(255,255,255,0.3)"
+        />
+      </view>
+      <view class="actions">
+        <button class="btn clear" bindtap="clearCanvas">清空</button>
+        <button class="btn save" bindtap="saveFish">保存小鱼</button>
+      </view>
+    </view>
+  </view>
+</view>
+

@@ -1,0 +1,13 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <view class="welcome">
+    <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    <text class="title">欢迎来到电子鱼缸</text>
+    <text class="subtitle">画出你的小鱼，在鱼缸中自由游弋</text>
+  </view>
+  <view class="btn-group">
+    <button class="btn primary" bindtap="goToTank">进入鱼缸</button>
+    <button class="btn secondary" bindtap="goToDraw">开始画鱼</button>
+  </view>
+</view>
+

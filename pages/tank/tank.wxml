@@ -1,0 +1,41 @@
+<!--pages/tank/tank.wxml-->
+<view class="container">
+  <view class="tank-header">
+    <text class="title">电子鱼缸</text>
+    <text class="subtitle">共有 {{fishList.length}} 条小鱼</text>
+  </view>
+  
+  <view class="tank-content">
+    <canvas 
+      canvas-id="tankCanvas" 
+      class="tank-canvas"
+    ></canvas>
+    
+    <!-- 鱼列表 -->
+    <view class="fish-list" wx:if="{{fishList.length > 0}}">
+      <view 
+        class="fish-item"
+        wx:for="{{fishList}}"
+        wx:key="_id"
+        bindtap="viewFishDetail"
+        data-fish="{{item}}"
+      >
+        <image class="fish-image" src="{{item.imageUrl}}" mode="aspectFit"></image>
+        <view class="fish-info">
+          <text class="fish-name">{{item.name || '未命名小鱼'}}</text>
+          <text class="fish-level">Lv.{{item.level}}</text>
+          <view class="fish-stats">
+            <text class="stat-item">体力: {{item.energy}}/{{item.maxEnergy}}</text>
+            <text class="stat-item">剩余: {{item.daysLeft}}天</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="empty" wx:else>
+      <text>鱼缸还是空的，快去画一条小鱼吧！</text>
+      <button class="btn-draw" bindtap="goToDraw">开始画鱼</button>
+    </view>
+  </view>
+</view>
+

@@ -1,0 +1,49 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/draw/draw",
+    "pages/tank/tank",
+    "pages/my/my",
+    "pages/fish-detail/fish-detail"
+  ],
+  "window": {
+    "navigationBarTitleText": "电子鱼缸",
+    "navigationBarBackgroundColor": "#1e3a8a",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0ea5e9"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#3cc51f",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/tank/tank",
+        "iconPath": "images/tank.png",
+        "selectedIconPath": "images/tank-active.png",
+        "text": "鱼缸"
+      },
+      {
+        "pagePath": "pages/draw/draw",
+        "iconPath": "images/draw.png",
+        "selectedIconPath": "images/draw-active.png",
+        "text": "画鱼"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "iconPath": "images/my.png",
+        "selectedIconPath": "images/my-active.png",
+        "text": "我的"
+      }
+    ]
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "debug": true,
+  "sitemapLocation": "sitemap.json"
+}
+

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>生成小程序图标</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .icon-container { display: inline-block; margin: 10px; text-align: center; }
+        canvas { border: 1px solid #ddd; }
+        button { margin: 10px 5px; padding: 10px 20px; }
+    </style>
+</head>
+<body>
+    <h1>微信小程序图标生成器</h1>
+    <p>点击按钮生成图标，然后右键保存图片</p>
+    
+    <div id="icons"></div>
+    
+    <script>
+        const icons = {
+            'tank': { text: '鱼缸', color: '#7A7E83', activeColor: '#3cc51f' },
+            'draw': { text: '画鱼', color: '#7A7E83', activeColor: '#3cc51f' },
+            'my': { text: '我的', color: '#7A7E83', activeColor: '#3cc51f' }
+        };
+        
+        function createIcon(name, text, color) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 81;
+            canvas.height = 81;
+            const ctx = canvas.getContext('2d');
+            
+            // 透明背景
+            ctx.clearRect(0, 0, 81, 81);
+            
+            // 绘制圆形背景
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(40.5, 40.5, 32.5, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // 绘制文字
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 18px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, 40.5, 40.5);
+            
+            return canvas;
+        }
+        
+        function createLogo() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 200;
+            canvas.height = 200;
+            const ctx = canvas.getContext('2d');
+            
+            // 背景
+            ctx.fillStyle = '#0ea5e9';
+            ctx.fillRect(0, 0, 200, 200);
+            
+            // 圆形
+            ctx.fillStyle = 'white';
+            ctx.strokeStyle = '#1e3a8a';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.arc(100, 100, 80, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            
+            // 文字
+            ctx.fillStyle = '#1e3a8a';
+            ctx.font = 'bold 36px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('电子鱼缸', 100, 100);
+            
+            return canvas;
+        }
+        
+        function createAvatar() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 120;
+            canvas.height = 120;
+            const ctx = canvas.getContext('2d');
+            
+            ctx.fillStyle = '#c8c8c8';
+            ctx.fillRect(0, 0, 120, 120);
+            
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(60, 60, 50, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.fillStyle = '#ccc';
+            ctx.beginPath();
+            ctx.arc(60, 50, 25, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.beginPath();
+            ctx.arc(60, 75, 30, 0, Math.PI, true);
+            ctx.fill();
+            
+            return canvas;
+        }
+        
+        function downloadCanvas(canvas, filename) {
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+        }
+        
+        // 生成所有图标
+        const container = document.getElementById('icons');
+        
+        // TabBar 图标
+        for (const [name, config] of Object.entries(icons)) {
+            const div = document.createElement('div');
+            div.className = 'icon-container';
+            
+            const canvas1 = createIcon(name, config.text, config.color);
+            const canvas2 = createIcon(name, config.text, config.activeColor);
+            
+            div.innerHTML = `
+                <p>${config.text}</p>
+                <canvas id="${name}"></canvas>
+                <canvas id="${name}-active"></canvas>
+                <br>
+                <button onclick="downloadCanvas(document.getElementById('${name}'), '${name}.png')">下载 ${name}.png</button>
+                <button onclick="downloadCanvas(document.getElementById('${name}-active'), '${name}-active.png')">下载 ${name}-active.png</button>
+            `;
+            
+            container.appendChild(div);
+            
+            setTimeout(() => {
+                const ctx1 = canvas1.getContext('2d');
+                const ctx2 = canvas2.getContext('2d');
+                document.getElementById(name).getContext('2d').drawImage(canvas1, 0, 0);
+                document.getElementById(name + '-active').getContext('2d').drawImage(canvas2, 0, 0);
+            }, 100);
+        }
+        
+        // Logo
+        const logoDiv = document.createElement('div');
+        logoDiv.className = 'icon-container';
+        const logoCanvas = createLogo();
+        logoDiv.innerHTML = `
+            <p>Logo</p>
+            <canvas id="logo"></canvas>
+            <br>
+            <button onclick="downloadCanvas(document.getElementById('logo'), 'logo.png')">下载 logo.png</button>
+        `;
+        container.appendChild(logoDiv);
+        setTimeout(() => {
+            document.getElementById('logo').getContext('2d').drawImage(logoCanvas, 0, 0);
+        }, 100);
+        
+        // Avatar
+        const avatarDiv = document.createElement('div');
+        avatarDiv.className = 'icon-container';
+        const avatarCanvas = createAvatar();
+        avatarDiv.innerHTML = `
+            <p>默认头像</p>
+            <canvas id="avatar"></canvas>
+            <br>
+            <button onclick="downloadCanvas(document.getElementById('avatar'), 'default-avatar.png')">下载 default-avatar.png</button>
+        `;
+        container.appendChild(avatarDiv);
+        setTimeout(() => {
+            document.getElementById('avatar').getContext('2d').drawImage(avatarCanvas, 0, 0);
+        }, 100);
+        
+        window.downloadCanvas = downloadCanvas;
+    </script>
+</body>
+</html>

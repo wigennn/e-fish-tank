@@ -1,0 +1,52 @@
+<!--pages/fish-detail/fish-detail.wxml-->
+<view class="container">
+  <view class="fish-detail">
+    <image class="fish-image" src="{{fish.imageUrl}}" mode="aspectFit"></image>
+    
+    <view class="fish-info-card">
+      <view class="info-row">
+        <text class="label">名称</text>
+        <text class="value">{{fish.name || '未命名小鱼'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">等级</text>
+        <text class="value level">Lv.{{fish.level}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">体力</text>
+        <view class="energy-bar">
+          <view class="energy-fill" style="width: {{fish.energyPercent}}%"></view>
+          <text class="energy-text">{{fish.energy}}/{{fish.maxEnergy}}</text>
+        </view>
+      </view>
+      <view class="info-row">
+        <text class="label">剩余时间</text>
+        <text class="value {{fish.daysLeft <= 1 ? 'warning' : ''}}">{{fish.daysLeft}}天</text>
+      </view>
+      <view class="info-row">
+        <text class="label">创建时间</text>
+        <text class="value">{{fish.createTime}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">主人</text>
+        <text class="value">{{fish.ownerName}}</text>
+      </view>
+    </view>
+
+    <view class="actions">
+      <button class="btn recharge" bindtap="rechargeEnergy" disabled="{{fish.energy >= fish.maxEnergy}}">
+        充值体力 (¥{{rechargePrice}})
+      </button>
+      <button class="btn rename" bindtap="renameFish">重命名</button>
+    </view>
+
+    <view class="tips">
+      <text class="tip-title">游戏规则</text>
+      <text class="tip-item">• 小鱼初始体力可维持3天</text>
+      <text class="tip-item">• 体力增长到一定程度会升级</text>
+      <text class="tip-item">• 大鱼每天会随机吃掉若干小鱼</text>
+      <text class="tip-item">• 充值体力可以延长小鱼存活时间</text>
+    </view>
+  </view>
+</view>
+
